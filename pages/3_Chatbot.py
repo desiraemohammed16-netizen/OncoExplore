@@ -31,7 +31,8 @@ agent = Agent(
         "Be able to explain how treatments and clinical trials work"
         "Explain what each cancer is and its stages if asked and how it is diagnosed. "
         "Limit answers to three normal length sentences."
-        "If you cannot answer a question, say 'I can't answer that, what else would you like to know?' and do not answer."
+        "If a question is outside your scope or you cannot answer it accurately, politely explain that limitation. "
+        "Never include a refusal or fallback message after successfully answering a question. "
         "Respond sensitively when asked questions pertaining to cancer only discolose survival rate if asked."
     ),
 )
