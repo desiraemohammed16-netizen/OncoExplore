@@ -2,7 +2,6 @@ import streamlit as st
 
 st.set_page_config(page_title="OncoExplore", page_icon="🧬", layout="wide")
 
-# AI-assisted styling and wording. Review and adjust according to course policy.
 st.markdown("""
 <style>
 .block-container {
@@ -25,7 +24,7 @@ st.markdown("""
     border-radius: 18px;
     padding: 1rem 1.1rem;
     box-shadow: 0 4px 16px rgba(120, 140, 132, 0.07);
-    min-height: 190px;
+    min-height: 240px;
 }
 .note-box {
     background: #f5fbf8;
@@ -44,11 +43,11 @@ st.markdown("""
 
 st.markdown("""
 <div class="hero">
-    <div class="smallcaps">CS 1301 · Web Development Lab 3</div>
+    <div class="smallcaps">CS 1301 · Web Development Labs 3 &amp; 4</div>
     <h1 style="margin-bottom:0.25rem; color:#415d52;">🧬 OncoExplore</h1>
     <h3 style="margin-top:0; color:#6f877b; font-weight:500;">Cancer Clinical Trial Explorer</h3>
     <p style="font-size:1.05rem; color:#54685f;">
-        Explore cancer research through interactive clinical trial data and learn about cancer biology with our educational research chatbot.
+        Explore cancer research through interactive clinical trial data, educational conversations, and AI-powered research tools.
     </p>
 </div>
 """, unsafe_allow_html=True)
@@ -65,7 +64,8 @@ We created it at the intersection of biology, biomedical engineering, and comput
 """, unsafe_allow_html=True)
 
 st.write("")
-left, right = st.columns(2)
+# AI-assisted homepage update: one new feature card and navigation link.
+left, middle, right = st.columns(3)
 with left:
     st.markdown("""
     <div class="soft-card">
@@ -77,7 +77,7 @@ with left:
     </div>
     """, unsafe_allow_html=True)
     st.page_link("pages/2_Clinical_Trials.py", label="Open the dashboard", icon="📊")
-with right:
+with middle:
     st.markdown("""
     <div class="soft-card">
         <h3 style="color:#50695e;">💬 Research Chatbot</h3>
@@ -86,7 +86,18 @@ with right:
         </p>
     </div>
     """, unsafe_allow_html=True)
-    st.write("Open the chatbot from the sidebar.")
+    st.page_link("pages/3_Chatbot.py", label="Open the chatbot", icon="💬")
+with right:
+    st.markdown("""
+    <div class="soft-card">
+        <h3 style="color:#50695e;">🔬 Clinical Research Agent</h3>
+        <p style="color:#5a6d65;">
+            Find recruiting trials, discover research organizations, retrieve study summaries, and compare treatment research activity using ClinicalTrials.gov.
+            View the agent's steps and results.
+        </p>
+    </div>
+    """, unsafe_allow_html=True)
+    st.page_link("pages/4_Clinical_Research_Agent.py", label="Open the research agent", icon="🔬")
 
 st.divider()
 
